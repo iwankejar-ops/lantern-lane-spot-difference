@@ -1,0 +1,78 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; color: #f6ecd9;
+  font-family: Georgia, 'Times New Roman', serif;
+  background:
+    radial-gradient(1100px 500px at 50% -10%, #3d4a7a 0%, transparent 60%),
+    linear-gradient(180deg, #141b33 0%, #1d2440 55%, #10162a 100%);
+}
+#app { max-width: 1240px; margin: 0 auto; padding: 18px 22px 22px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.lamp {
+  width: 44px; height: 56px; border-radius: 12px 12px 16px 16px;
+  background: radial-gradient(circle at 50% 55%, #ffe9a8 0 26%, #ffb84d 55%, #c96a1e 100%);
+  box-shadow: 0 0 34px 8px rgba(255, 176, 77, .45), inset 0 0 0 3px rgba(90, 45, 10, .55);
+  position: relative;
+}
+.lamp::before { content: ''; position: absolute; left: 50%; top: -12px; width: 3px; height: 12px; background: #8a6a3b; transform: translateX(-50%); }
+h1 { margin: 0; font-size: 34px; letter-spacing: .5px; color: #ffe9bd; }
+.brand p { margin: 2px 0 0; color: #b9c2e4; font-style: italic; font-size: 15px; }
+.stats { display: flex; gap: 10px; flex-wrap: wrap; }
+.stat {
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 233, 189, .22);
+  border-radius: 12px; padding: 7px 14px; text-align: center; min-width: 74px;
+}
+.stat span { display: block; font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: #9fb0dd; }
+.stat strong { font-size: 20px; color: #fff3d6; }
+.stat.big { background: rgba(255, 184, 77, .16); border-color: rgba(255, 184, 77, .55); }
+#stage { position: relative; display: flex; gap: 18px; justify-content: center; margin-top: 16px; }
+.panel { margin: 0; }
+.panel figcaption {
+  text-align: center; letter-spacing: 2.4px; text-transform: uppercase; font-size: 12px;
+  color: #aebadd; padding: 0 0 7px;
+}
+canvas {
+  display: block; width: min(560px, 44vw); height: auto; border-radius: 14px; cursor: crosshair;
+  border: 3px solid rgba(255, 233, 189, .35);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .5);
+  background: #223;
+}
+#toast {
+  position: absolute; left: 50%; top: 46px; transform: translateX(-50%);
+  background: rgba(20, 26, 48, .92); border: 1px solid rgba(255, 217, 130, .6);
+  color: #ffe9bd; padding: 9px 20px; border-radius: 999px; font-size: 17px; pointer-events: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45); white-space: nowrap;
+}
+#overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(10, 14, 30, .55); border-radius: 14px; z-index: 3;
+}
+#overlay[hidden] { display: none; }
+.card {
+  background: linear-gradient(180deg, #2a3358, #1d2444); border: 1px solid rgba(255, 217, 130, .5);
+  border-radius: 18px; padding: 30px 40px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,.6);
+}
+.card h2 { margin: 0 0 8px; color: #ffe9bd; font-size: 30px; }
+.card p { margin: 0 0 20px; color: #c9d2f2; font-size: 17px; }
+.row { display: flex; gap: 12px; justify-content: center; }
+button {
+  font-family: inherit; font-size: 16px; cursor: pointer; color: #ffe9bd;
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 217, 130, .45);
+  border-radius: 999px; padding: 10px 22px; transition: background .15s, transform .1s;
+}
+button:hover:not(:disabled) { background: rgba(255, 184, 77, .22); }
+button:active:not(:disabled) { transform: scale(.97); }
+button:disabled { opacity: .4; cursor: default; }
+button.primary { background: linear-gradient(180deg, #ffb84d, #e07f24); color: #3a2005; font-weight: bold; border-color: #ffd982; }
+footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; flex-wrap: wrap; }
+#dots { display: flex; gap: 8px; }
+.dot { width: 13px; height: 13px; border-radius: 50%; border: 2px solid rgba(255, 217, 130, .6); }
+.dot.on { background: #ffb84d; box-shadow: 0 0 12px rgba(255, 184, 77, .8); }
+.dot.done { background: #7fd08a; border-color: #7fd08a; }
+#hint-text { margin: 0; color: #b9c2e4; font-style: italic; flex: 1; text-align: center; min-width: 260px; }
+.controls { display: flex; gap: 10px; }
+@media (max-width: 900px) {
+  #stage { flex-direction: column; align-items: center; }
+  canvas { width: min(560px, 92vw); }
+}

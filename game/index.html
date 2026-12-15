@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Lane — Spot the Difference</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div class="brand">
+      <div class="lamp" aria-hidden="true"></div>
+      <div>
+        <h1>Lantern Lane</h1>
+        <p>Spot the difference, one quiet evening at a time</p>
+      </div>
+    </div>
+    <div class="stats" role="status">
+      <div class="stat"><span>Level</span><strong id="ui-level">1 / 5</strong></div>
+      <div class="stat big"><span>Found</span><strong id="ui-found">0 of 5</strong></div>
+      <div class="stat"><span>Remain</span><strong id="ui-remain">5</strong></div>
+      <div class="stat"><span>Time</span><strong id="ui-time">0:00</strong></div>
+      <div class="stat"><span>Score</span><strong id="ui-score">0</strong></div>
+      <div class="stat"><span>Misses</span><strong id="ui-miss">0</strong></div>
+    </div>
+  </header>
+
+  <section id="stage">
+    <figure class="panel">
+      <figcaption>Original</figcaption>
+      <canvas id="cv-a" width="560" height="420"></canvas>
+    </figure>
+    <figure class="panel">
+      <figcaption>Changed</figcaption>
+      <canvas id="cv-b" width="560" height="420"></canvas>
+    </figure>
+    <div id="toast" hidden></div>
+    <div id="overlay" hidden>
+      <div class="card">
+        <h2 id="ov-title">Level complete</h2>
+        <p id="ov-text"></p>
+        <div class="row">
+          <button id="ov-next" class="primary">Next level</button>
+          <button id="ov-again">Play again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div id="dots" aria-label="Level progress"></div>
+    <p id="hint-text">Click a spot that differs between the two pictures. Either picture counts.</p>
+    <div class="controls">
+      <button id="btn-hint">Hint (<span id="ui-hints">3</span>)</button>
+      <button id="btn-restart">Restart level</button>
+      <button id="btn-sound" aria-pressed="true">Sound on</button>
+    </div>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
